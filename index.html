@@ -150,6 +150,21 @@
 </body>
 </html>
 
-<audio autoplay loop>
+<audio id="bg-music" loop>
   <source src="bare minimun loop].mp3" type="audio/mpeg">
 </audio>
+
+<script>
+  function nextScreen(num) {
+    const current = document.querySelector(".screen.active");
+    if (current) current.classList.remove("active");
+    document.getElementById("screen" + num).classList.add("active");
+
+    // Reproducir música al primer clic
+    const music = document.getElementById("bg-music");
+    if (music.paused) {
+      music.play().catch(err => console.log("Autoplay bloqueado:", err));
+    }
+  }
+</script>
+
